@@ -147,15 +147,15 @@ configurations.all {
         // kotlinx-serialization to 1.7.3, but androidx.room:room-testing's
         // room-migration-jvm needs 1.8.1's GeneratedSerializer ABI (AbstractMethodError
         // otherwise). Force the newer, ABI-compatible version everywhere.
-        force("org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0")
-        force("org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.11.0")
-        force("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
-        force("org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.11.0")
+        force("org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0")
+        force("org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0")
+        force("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+        force("org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0")
     }
 }
 
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2026.09.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
@@ -168,8 +168,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
     implementation("androidx.lifecycle:lifecycle-service:2.11.0")
 
-    implementation("com.google.dagger:hilt-android:2.60.1")
-    kapt("com.google.dagger:hilt-android-compiler:2.60.1")
+    implementation("com.google.dagger:hilt-android:2.61")
+    kapt("com.google.dagger:hilt-android-compiler:2.61")
     implementation("androidx.hilt:hilt-navigation-compose:1.4.0")
 
     implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
@@ -180,12 +180,12 @@ dependencies {
     implementation("com.google.firebase:firebase-perf")
 
     implementation("com.google.android.gms:play-services-auth:22.0.0")
-    implementation("com.google.android.gms:play-services-ads:25.5.0")
+    implementation("com.google.android.gms:play-services-ads:25.6.0")
     implementation("com.google.android.play:review-ktx:2.0.2")
     // "Remove Ads" subscription — see data/billing/BillingRepository.kt.
-    implementation("com.android.billingclient:billing-ktx:9.1.0")
+    implementation("com.android.billingclient:billing-ktx:9.2.1")
 
-    implementation("org.maplibre.gl:android-sdk:13.6.1")
+    implementation("org.maplibre.gl:android-sdk:13.8.0")
 
     implementation("com.google.android.gms:play-services-location:21.4.0")
 
@@ -202,7 +202,7 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
     implementation("com.squareup.retrofit2:converter-moshi:3.0.0")
     implementation("com.squareup.moshi:moshi-kotlin:1.15.2")
-    implementation("com.squareup.okhttp3:logging-interceptor:5.5.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:5.5.1")
     // KSP, not kapt: moshi-kotlin-codegen's kapt path doesn't support Kotlin 2.3.0
     // metadata (see gradle/libs.versions.toml for why Kotlin was bumped to 2.3.0).
     ksp("com.squareup.moshi:moshi-kotlin-codegen:1.15.2")
@@ -223,7 +223,7 @@ dependencies {
     // hardware; worked around in LiteRtAssistantEngine.tryInitialize() with an explicit
     // pre-load + retry rather than by chasing a newer library version (see that file's
     // comment for why the version-bump path is a dead end without a Moshi/KSP migration).
-    implementation("com.google.ai.edge.litertlm:litertlm-android:0.15.0")
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.21.0")
 
     // Force 16 KB-aligned version; the Compose BOM pulls in an older build via
     // androidx.graphics:graphics-core that contains a misaligned libandroidx.graphics.path.so
@@ -232,7 +232,7 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 
     testImplementation("junit:junit:4.13.2")
-    androidTestImplementation(platform("androidx.compose:compose-bom:2026.09.00"))
+    androidTestImplementation(platform("androidx.compose:compose-bom:2026.12.00"))
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
